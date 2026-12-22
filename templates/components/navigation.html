@@ -1,0 +1,32 @@
+{% component page_breadcrumbs(page) %}
+{% if page.ancestors is defined %}
+    <nav aria-label="Breadcrumb" class="breadcrumb">
+        <ul>
+        {% for ancestor_path in page.ancestors %}
+            {% set ancestor = get_section(path=ancestor_path, metadata_only=true) %}
+            {% if ancestor.title %}
+            <li><a href="{{ancestor.permalink}}">{{ancestor.title | safe}}</a></li>
+            {% endif %}
+        {% endfor %}
+            <li><a href="{{page.permalink}}">{{page.title | default(value="_") | safe}}</a></li>
+        </ul>
+    </nav>
+{% endif %}
+{% endcomponent page_breadcrumbs %}
+
+
+{% component section_breadcrumbs(section) %}
+{% if section.ancestors is defined %}
+    <nav aria-label="Breadcrumb" class="breadcrumb">
+        <ul>
+        {% for ancestor_path in section.ancestors %}
+            {% set ancestor = get_section(path=ancestor_path, metadata_only=true) %}
+            {% if ancestor.title %}
+            <li><a href="{{ancestor.permalink}}">{{ancestor.title | safe}}</a></li>
+            {% endif %}
+        {% endfor %}
+            <li><a href="{{section.permalink}}">{{section.title | default(value="_") | safe}}</a></li>
+        </ul>
+    </nav>
+{% endif %}
+{% endcomponent section_breadcrumbs %}

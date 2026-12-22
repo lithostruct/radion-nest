@@ -43,17 +43,34 @@ Otherwise, set `pages` based on `extra.show_pages` mode.
 {% set sections_header = (section.extra.sections_header | default(value="Sections")) %}
 {% set pages_header = (section.extra.pages_header | default(value="Pages")) %}
 
+{% if section.content %}
+    {% set see_through = section.extra.see_through | default(value=false) %}
+{% else %}
+    {% set see_through = section.extra.see_through | default(value=true) %}
+{% endif %}
+
 {% set section_icons = config.extra.section_icons | default(value=true) %}
 
 <article itemscope itemtype="http://schema.org/BlogPosting">
-    {% if section.title %}
+    {% if section.title or not see_through %}
         <header>
+            {% if section.title and not see_through %}
             <h1>
                 {% if section_icons %}
                 {{ <folder_svg class="icon" width="20" height="20" stroke_width="10%"/> }}
                 {% endif %}
                 <span itemprop="headline">{{ section.title | safe }}</span>
             </h1>
+            {% else %}
+            <h1></h1>
+            {% endif %}
+            
+            {% if config.extra.breadcrumb_navigation | default(value=false) %}
+                {% set config_breadcrumbs = true %}
+                {% if section.extra.breadcrumb_navigation | default(value=config_breadcrumbs) %}
+                    <data class="muted">{{ <section_breadcrumbs section/> }}</data>
+                {% endif %}
+            {% endif %}
         </header>
     {% endif %}
     
