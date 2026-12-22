@@ -1,6 +1,6 @@
 # radion-nest: branch feature/section-templating
 
-This feature branch augments [Radion](https://github.com/micahkepe/radion) with section templates and navigational features.
+This feature branch augments [Radion](https://github.com/micahkepe/radion) with section templates and navigational features, and is an extension of the features of `feature/section-templating`.
 
 The `content` page has been modified to demonstrate these new capabilities. Refer to the `base` branch for just the template modifications.
 
@@ -23,16 +23,22 @@ Click around and explore, or go through the Markdown files and directory structu
     - *Note:* Pagination is supported only for listing of all accessible pages.
   - The home page is unchanged; pagination occurs *through* transparent sections.
 - Adaptation of table of contents for section pages, includin Section and Pages listings; addition of `extra.summary` field as substitute for `page.summary` generated from `<!-- more -->` HTML comment delimiter.
+- Addition of opt-in breadcrumb navigation.
 - Usage of the following front-matter variables for sections:
   - `extra.summary`
   - `extra.show_pages`
   - `extra.sections_header`
   - `extra.pages_header`
+  - `extra.see_through`
+  - `extra.sibling_navigation`
+  - `extra.breadcrumb_navigation`
 - Usage and reservation of the following fragment identifiers for sections:
   - `#__radion-sections`
   - `#__radion-pages`
 - Usage of the following configuration variables:
   - `extra.section_icons`
+  - `extra.sibling_navigation`
+  - `extra.breadcrumb_navigation`
 
 ## What's Changed
 - The title for the home `_index.md` page reads the `title` front matter variable, then `title` from `config.toml`, if `config.extra.radion_name` is unset.

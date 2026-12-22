@@ -1,5 +1,5 @@
 +++
-title = "My Test Site"
+title = "."
 
 paginate_by = 5
 sort_by = "date"

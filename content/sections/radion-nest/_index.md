@@ -22,8 +22,7 @@ This section page uses `extra.show_pages = "all"`. It should display all its acc
 
 # What's New?
 
-One major thing really.  
-Introducing:
+Radion-Nest intends to augment Radion in keeping with its design philosophy, while providing support for hierarchial organization. These features are distinct from the provided `Categories` taxonomy in that certain features of Zola's page organization are available to the template and the user.
 
 ## Section Templates
 
@@ -62,6 +61,11 @@ show_pages = "all" | "direct_only" | "none"
 sections_header = string
 # The header name of the Pages listing. Default value set to `"Pages"`.
 pages_header = string
+
+# See-through section: title will not be rendered.
+# If breadcrumb navigation is enabled, it will be rendered regardless of this variable.
+# Defaults to whether the content of the section is non-empty.
+see_through = true | false
 ```
 Caveats[^1] do[^2] apply.[^3] [^4]
 
@@ -74,6 +78,12 @@ This functions identically to Radion's Table of Contents generation for pages, w
 ## Icons
 
 Section titles and generated section headers + TOC entries are prefixed with folder and file icons to distinguish them from normal pages and user-written headers. This may be disabled via configuration variable `extra.section_icons`.
+
+## Breadcrumb Navigation
+
+Breadcrumb navigation may be opt-into globally via configuration extra variable `extra.breadcrumb_navigation`. Once enabled globally, it may be enabled or disabled on a case-by-case basis for both sections and pages via `extra.breadcrumb_navigation` front-matter variable.
+
+Breadcrumb navigation displays at the top of the page, typically directly below the header and metadata.
 
 # Minor Tweaks
 

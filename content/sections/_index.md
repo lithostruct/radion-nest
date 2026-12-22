@@ -1,4 +1,5 @@
 +++
+title = "Sections"
 transparent = true
 sort_by = "date"
 
