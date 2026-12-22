@@ -18,7 +18,7 @@
         {% if config.extra.breadcrumb_navigation | default(value=false) %}
           {% set config_breadcrumbs = true %}
           {% if page.extra.breadcrumb_navigation | default(value=config_breadcrumbs) %}
-            {{ <page_breadcrumbs page/> }}
+            <data class="muted">{{ <page_breadcrumbs page/> }}</data>
           {% endif %}
         {% endif %}
     </header>
