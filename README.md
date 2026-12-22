@@ -1,8 +1,8 @@
 # radion-nest: branch feature/section-templating
 
-This feature branch augments [Radion](https://github.com/micahkepe/radion) with section templates.
+This feature branch augments [Radion](https://github.com/micahkepe/radion) with section templates and navigational features.
 
-The `content` page has been modified to demonstrate the new capabilities of section templating. Refer to the `base` branch for just the template modifications.
+The `content` page has been modified to demonstrate these new capabilities. Refer to the `base` branch for just the template modifications.
 
 ## Quick Start
 
