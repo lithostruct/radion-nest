@@ -1,32 +1,62 @@
-{% component page_breadcrumbs(page) %}
-{% if page.ancestors is defined %}
-    <nav aria-label="Breadcrumb" class="breadcrumb">
-        <ul>
-        {% for ancestor_path in page.ancestors %}
-            {% set ancestor = get_section(path=ancestor_path, metadata_only=true) %}
-            {% if ancestor.title %}
-            <li><a href="{{ancestor.permalink}}">{{ancestor.title | safe}}</a></li>
-            {% endif %}
-        {% endfor %}
-            <li><a href="{{page.permalink}}">{{page.title | default(value="_") | safe}}</a></li>
-        </ul>
-    </nav>
-{% endif %}
-{% endcomponent page_breadcrumbs %}
+{# 
+    Using "transparent = true" collapses the ancestors accessible by "page.ancestors"
+    (though not "section.ancestors" for whatever reason).
+    As such, to recover the list of true ancestors, the relative path of the current link is split,
+    and each component is used to get the equivalent section.
+    Sections that cannot be accessed, are not rendered, or have no title, are omitted from breadcrumbs.
 
+    This implementation takes into account:
+    - current active language
+    - slug/path overrides (this is why `path` or `components` are not used)
+#}
+{% component breadcrumb(resource, config, lang) %}
 
-{% component section_breadcrumbs(section) %}
-{% if section.ancestors is defined %}
-    <nav aria-label="Breadcrumb" class="breadcrumb">
-        <ul>
-        {% for ancestor_path in section.ancestors %}
-            {% set ancestor = get_section(path=ancestor_path, metadata_only=true) %}
-            {% if ancestor.title %}
-            <li><a href="{{ancestor.permalink}}">{{ancestor.title | safe}}</a></li>
-            {% endif %}
-        {% endfor %}
-            <li><a href="{{section.permalink}}">{{section.title | default(value="_") | safe}}</a></li>
-        </ul>
-    </nav>
-{% endif %}
-{% endcomponent section_breadcrumbs %}
+  {% set_global true_ancestors = [] %}
+  {% set suffix = ".md" %}
+  {% if lang != "" and lang != config.default_language %}
+    {% set suffix = "." ~ lang ~ ".md" %}
+  {% endif %}
+
+  {% set parts = resource.relative_path | split(pat="/") %}
+  {% set filename = parts | last %}
+
+  {# Match both index.md, index.<lang>.md and _index.md + ._index.<lang>.md #}
+  {% if filename == "index.md" or filename is starting_with(pat="index.") 
+     or filename == "_index.md" or filename is starting_with(pat="_index.") %}
+    {% set dir_parts = parts[:-2] %}
+  {% else %}
+    {% set dir_parts = parts[:-1] %}
+  {% endif %}
+
+  {% set root_file = "_index" ~ suffix %}
+  {% if resource.relative_path != root_file %}
+    {% set root = get_section(path=root_file, metadata_only=true, allow_missing=true) %}
+    {% set_global true_ancestors = [...true_ancestors, root] %}
+  {% endif %}
+
+  {% set_global current_dir = "" %}
+  {% for dir in dir_parts %}
+    {% if current_dir == "" %}
+      {% set_global current_dir = dir %}
+    {% else %}
+      {% set_global current_dir = current_dir ~ "/" ~ dir %}
+    {% endif %}
+
+    {% set sec = get_section(path=current_dir ~ "/_index" ~ suffix, metadata_only=true, allow_missing=true) %}
+    {% set_global true_ancestors = [...true_ancestors, sec] %}
+  {% endfor %}
+
+  <nav aria-label="Breadcrumb" class="breadcrumb">
+    <ul>
+      {% for ancestor in true_ancestors %}
+        {% if ancestor.render | default(value=true) and ancestor.title %}
+        <li>
+            <a href="{{ ancestor.permalink }}">{{ ancestor.title | safe }}</a>
+        </li>
+        {% endif %}
+      {% endfor %}
+      <li aria-current="page"><b>{{ resource.title | default(value="_") | safe }}</b></li>
+    </ul>
+  </nav>
+
+{% endcomponent breadcrumb %}
