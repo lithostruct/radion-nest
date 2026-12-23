@@ -1,4 +1,4 @@
-# radion-nest: branch feature/section-templating
+# radion-nest: branch feature/navigation
 
 This feature branch augments [Radion](https://github.com/micahkepe/radion) with section templates and navigational features, and is an extension of the features of `feature/section-templating`.
 
