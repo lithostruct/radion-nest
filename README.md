@@ -29,7 +29,7 @@ Click around and explore, or go through the Markdown files and directory structu
   - `extra.show_pages`
   - `extra.sections_header`
   - `extra.pages_header`
-  - `extra.see_through`
+  - `extra.skip_title`
   - `extra.sibling_navigation`
   - `extra.breadcrumb_navigation`
 - Usage and reservation of the following fragment identifiers for sections:
