@@ -62,10 +62,10 @@ sections_header = string
 # The header name of the Pages listing. Default value set to `"Pages"`.
 pages_header = string
 
-# See-through section: title will not be rendered.
-# If breadcrumb navigation is enabled, it will be rendered regardless of this variable.
+# Title will not be rendered.
+# If breadcrumb navigation is enabled, a horizontal '=' line will precede it, without the title text.
 # Defaults to whether the content of the section is non-empty.
-see_through = true | false
+skip_title = true | false
 ```
 Caveats[^1] do[^2] apply.[^3] [^4]
 
