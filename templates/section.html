@@ -44,31 +44,32 @@ Otherwise, set `pages` based on `extra.show_pages` mode.
 {% set pages_header = (section.extra.pages_header | default(value="Pages")) %}
 
 {% if section.content %}
-    {% set see_through = section.extra.see_through | default(value=false) %}
+    {% set skip_title = section.extra.skip_title | default(value=false) %}
 {% else %}
-    {% set see_through = section.extra.see_through | default(value=true) %}
+    {% set skip_title = section.extra.skip_title | default(value=true) %}
 {% endif %}
 
 {% set section_icons = config.extra.section_icons | default(value=true) %}
 
 <article itemscope itemtype="http://schema.org/BlogPosting">
-    {% if section.title or not see_through %}
+    {% if section.title or not skip_title %}
         <header>
-            {% if section.title and not see_through %}
+            {% if section.title and not skip_title %}
             <h1>
                 {% if section_icons %}
                 {{ <folder_svg class="icon" width="20" height="20" stroke_width="10%"/> }}
                 {% endif %}
                 <span itemprop="headline">{{ section.title | safe }}</span>
             </h1>
-            {% else %}
-            <h1></h1>
             {% endif %}
             
             {% if config.extra.breadcrumb_navigation | default(value=false) %}
                 {% set config_breadcrumbs = true %}
                 {% if section.extra.breadcrumb_navigation | default(value=config_breadcrumbs) %}
-                    <data class="muted">{{ <section_breadcrumbs section/> }}</data>
+                    {% if not section.title or skip_title %}
+                    <h1></h1>
+                    {% endif %}
+                    <data class="muted">{{ <breadcrumb resource={section} config lang/> }}</data>
                 {% endif %}
             {% endif %}
         </header>
